@@ -6,7 +6,7 @@
 <title>Altın Saray Kumarhanesi</title>
 <meta name="claude:search" content="Sanal çiple oynanan bir kumarhane oyunu: oyuncu ışıklı bir kumarhane kapısından girer, lobide oyun seçer ve botlara karşı 101 Okey, Pişti, Koz Maça ve Eşli İhale oynar. Bordo ve yeşil çuha masalar, altın ışıklar ve kart ile okey taşı çizimleriyle gece kulübü havasında. Gerçek para yoktur; çipler oyun içidir. Türk kart oyunları salonu, sosyal kumarhane.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--wine:#3a0a16;--wine2:#16030a;--felt:#10603e;--felt2:#083a25;--gold:#f2c14e;--gold2:#a8771f;--red:#e0344a;--ink:#fff3dc;--mut:#e3cfa6;--cw:min(64px,calc((100vw - 28px)/7.8));--tw:min(42px,calc((100vw - 24px)/12.4))}
 *{box-sizing:border-box;min-width:0}
@@ -152,6 +152,84 @@ html.ingame,html.ingame body{overflow:hidden;overscroll-behavior:none}
 .pgrid button.pass{background:#444}
 .suitbtn{font-size:30px!important;background:#fff!important;color:#111!important}.suitbtn.red{color:#c8102e!important}
 </style>
+<style>
+#oklobby{background:radial-gradient(circle at 20% 30%,#ffffff14 0 2px,transparent 3px) 0 0/34px 34px,radial-gradient(circle at 70% 60%,#ffffff18 0 1.5px,transparent 2.5px) 0 0/52px 52px,radial-gradient(120% 90% at 50% 30%,#1f6f93,#0d4660 60%,#082f45)}
+#oklobby::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 0 0,transparent 0 22px,#ffffff08 22px 24px) 0 0/90px 90px;pointer-events:none}
+#oklobby::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(#a87447,#6d4423);box-shadow:inset 0 3px 0 #c79563;z-index:0}
+.olb{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:23% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top" "ev rooms" "bot bot";gap:1.6cqh 1.6cqw;padding:1.4cqh 2cqw 1.6cqh;font-family:Manrope,sans-serif}
+.ol-top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:1cqw}
+.ol-me{display:flex;align-items:center;gap:1cqw}
+.ol-av{width:13cqh;height:13cqh;border-radius:50%;display:grid;place-items:center;font:700 6cqh Oswald,sans-serif;color:#cfe3f5;background:radial-gradient(#8fb3d3,#35597a);box-shadow:0 0 0 .6cqh #13283d,0 0 0 1cqh #3d6f9a}
+.ol-plate{background:linear-gradient(#26476b,#14273d);border-radius:1.4cqh;padding:.6cqh 1.6cqw;box-shadow:inset 0 1px 0 #ffffff30,0 .4cqh 0 #0a1522}
+.ol-plate b{display:block;font:700 4.6cqh Oswald,sans-serif;color:#fff;letter-spacing:.02em}
+.ol-lv{display:flex;align-items:center;gap:.8cqw;font:500 3.4cqh Oswald,sans-serif;color:#fff}.ol-lv i{font-style:normal;color:#ffd54a}
+.ol-bar{width:12cqw;height:1.4cqh;border-radius:1cqh;background:#0a1522;overflow:hidden}.ol-bar u{display:block;height:100%;background:linear-gradient(90deg,#ffd54a,#f2a20c)}
+.ol-logo{display:flex;flex-direction:column;align-items:center;line-height:.9}
+.ol-logo b{font:400 10cqh Limelight,serif;color:#ffd54a;text-shadow:0 .5cqh 0 #7a3c05,0 0 2cqh #ffb02e88;-webkit-text-stroke:.3cqh #5a2a03}
+.ol-logo span{margin-top:-.6cqh;background:linear-gradient(#d8312f,#8e1518);color:#fff;font:700 3.2cqh Oswald,sans-serif;letter-spacing:.12em;padding:.3cqh 2.4cqw;clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);text-transform:uppercase}
+.ol-chips{display:flex;align-items:center;gap:.6cqw}
+.ol-chips .chip{font:700 4.8cqh Oswald,sans-serif;color:#fff;background:linear-gradient(#26476b,#14273d);border-radius:1.4cqh;padding:.8cqh 1.6cqw;box-shadow:inset 0 1px 0 #ffffff30}
+.ol-chips .chip::before{width:5cqh;height:5cqh}
+.ol-plus{width:9cqh;height:9cqh;border:0;border-radius:1.4cqh;background:linear-gradient(#6bd34d,#2f8f1d);color:#fff;font:700 6cqh Oswald,sans-serif;line-height:1;box-shadow:inset 0 1px 0 #ffffff60,0 .5cqh 0 #1c5a10}
+.ol-ev{grid-area:ev;display:flex;flex-direction:column;gap:1.6cqh;min-height:0}
+.evt{flex:1;position:relative;border:0;border-radius:1.4cqh;overflow:hidden;text-align:start;padding:1.2cqh 1.2cqw;color:#fff;box-shadow:0 0 0 .4cqh #ffffff30,0 .6cqh 0 #0a1522;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.evt h4{margin:0;font:400 5cqh/1 Limelight,serif;text-shadow:0 .4cqh 0 #0006}
+.evt .eb{align-self:flex-end;background:linear-gradient(#6bd34d,#2f8f1d);border-radius:1cqh;padding:.4cqh 1.2cqw;font:700 3.4cqh Oswald,sans-serif;box-shadow:0 .4cqh 0 #1c5a10}
+.evt small{font:700 2.9cqh Manrope,sans-serif;color:#c8f05a}
+.evt.e1{background:linear-gradient(135deg,#a0582a,#5e2c12)}.evt.e2{background:linear-gradient(135deg,#8f2bbd,#4b1272)}.evt.e3{background:linear-gradient(135deg,#2c4fa8,#18275e)}
+.ol-rooms{grid-area:rooms;display:flex;gap:1.6cqw;overflow-x:auto;scroll-snap-type:x mandatory;min-height:0;padding-bottom:.6cqh}
+.room{flex:0 0 calc((100% - 4.8cqw)/3.25);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:1.6cqh;padding:1cqh .8cqw 1.2cqh;background:linear-gradient(#f6efdd,#e5d8b9);box-shadow:inset 0 0 0 .5cqh #fffbee,0 .8cqh 0 #0a1522aa;min-height:0}
+.room h5{margin:0;text-align:center;font:700 6cqh/1 Oswald,sans-serif;letter-spacing:.01em}
+.room h6{margin:.4cqh 0 .8cqh;text-align:center;font:500 3.6cqh/1 Oswald,sans-serif;letter-spacing:.06em}
+.rart{flex:1;position:relative;border-radius:1.2cqh;overflow:hidden;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.rart p{position:relative;z-index:2;margin:0 0 .8cqh;font:600 3.2cqh Manrope,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
+.rbtns{display:flex;gap:.6cqw;margin-top:1cqh}
+.rb{flex:1;border:0;border-radius:1cqh;min-height:10cqh;font:700 4.4cqh Oswald,sans-serif;color:#fff;background:linear-gradient(#4a8ee6,#1f55b3);box-shadow:inset 0 1px 0 #ffffff70,0 .5cqh 0 #123672}
+.rb.or{background:linear-gradient(#f5a12b,#c45f0b);box-shadow:inset 0 1px 0 #ffffff70,0 .5cqh 0 #7a3a06}
+.at{position:absolute;width:11cqh;height:14cqh;border-radius:1.2cqh;background:linear-gradient(#fffdf4,#e9dfc3);display:grid;place-items:center;font:800 7cqh Manrope,sans-serif;box-shadow:0 .6cqh 1cqh #0008,inset 0 -.6cqh 0 #c9b98d;z-index:1}
+.a1{background:radial-gradient(70% 60% at 50% 0,#4fa3ff88,transparent),linear-gradient(#0d2f6b,#06163a)}
+.a1 .cush{position:absolute;left:12%;right:12%;bottom:14%;height:26%;border-radius:50%;background:radial-gradient(#e0323a,#8e1015);box-shadow:0 .6cqh 0 #5a0a0d}
+.a1 .cush::before,.a1 .cush::after{content:"";position:absolute;bottom:-18%;width:2cqh;height:5cqh;background:linear-gradient(#ffd54a,#b8860b);border-radius:0 0 1cqh 1cqh}.a1 .cush::before{left:4%}.a1 .cush::after{right:4%}
+.a2{background:radial-gradient(#3a7a2a,#163d10)}
+.coin{position:absolute;width:6cqh;height:6cqh;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#f2c14e 45%,#a8771f);box-shadow:0 .3cqh 0 #7a5210}
+.a3{background:radial-gradient(#e2393f,#7d0e15)}
+.a3 svg{position:absolute;inset:6% 8% 30%;width:84%;height:64%}
+.a3 .vip{position:absolute;bottom:22%;left:0;right:0;text-align:center;font:400 8cqh Limelight,serif;color:#ffe9a3;text-shadow:0 .4cqh 0 #7a3c05}
+.a4{background:linear-gradient(#3b2a8f,#1a1250)}
+.a4 .x2{position:absolute;bottom:20%;left:0;right:0;text-align:center;font:400 9cqh Limelight,serif;color:#ffd54a;text-shadow:0 .5cqh 0 #7a3c05,0 0 2cqh #ffb02e;z-index:2}
+.ol-bot{grid-area:bot;display:flex;align-items:center;justify-content:center;gap:1.4cqw}
+.ol-rb{width:12cqh;height:12cqh;border-radius:50%;border:0;background:radial-gradient(#3d6f9a,#1b3550);color:#fff;font:700 6cqh Oswald,sans-serif;box-shadow:0 0 0 .5cqh #13283d,0 .6cqh 0 #0a1522}
+.ol-box{border:0;border-radius:1.4cqh;padding:.8cqh 1.6cqw;background:linear-gradient(#26476b,#14273d);color:#fff;display:flex;flex-direction:column;align-items:center;box-shadow:0 0 0 .4cqh #3d6f9a,0 .6cqh 0 #0a1522}
+.ol-box b{font:700 4.4cqh/1.05 Oswald,sans-serif}.ol-box small{font:700 2.8cqh Manrope,sans-serif;color:#c8f05a}
+.ol-go{min-width:30cqw;border:0;border-radius:3cqh;padding:1cqh 3cqw;background:linear-gradient(#7fe05a,#2f9a1d);color:#fff;display:flex;flex-direction:column;align-items:center;box-shadow:0 0 0 .6cqh #1d4f8a,inset 0 1px 0 #ffffff80,0 .8cqh 0 #1c5a10}
+.ol-go b{font:700 6.4cqh/1 Manrope,sans-serif;text-shadow:0 .3cqh 0 #1c5a10}.ol-go small{font:600 3.2cqh Manrope,sans-serif;color:#eaffd6}
+.stk2{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}
+.stk2 button{min-height:56px;border:0;border-radius:12px;background:linear-gradient(#4a8ee6,#1f55b3);color:#fff;font:700 18px Oswald,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stk2 button small{font:600 12px Manrope,sans-serif;color:#d8e8ff}
+</style>
+<section id="oklobby" class="scr">
+ <div class="olb">
+  <header class="ol-top">
+   <div class="ol-me"><div class="ol-av" id="olAv">O</div><div class="ol-plate"><b id="olName">Oyuncu</b><span class="ol-lv">★ Seviye <i id="olLv">1</i><span class="ol-bar"><u id="olXp"></u></span></span></div></div>
+   <div class="ol-logo"><b>101</b><span>Altın Saray</span></div>
+   <div class="ol-chips"><span class="chip"><span class="chips-v">0</span></span><button class="ol-plus" data-ol="gift" aria-label="Hediye çip al">+</button></div>
+  </header>
+  <aside class="ol-ev">
+   <button class="evt e1" data-ol="gift"><h4>Günlük Hediye</h4><span class="eb" id="olGiftB">Topla!</span><small id="olGiftT"></small></button>
+   <button class="evt e2" data-ol="rules"><h4>101 Kuralları</h4><span class="eb">Oku!</span><small>Açma, işleme, ceza</small></button>
+   <button class="evt e3" data-ol="stats"><h4>Rekorların</h4><span class="eb">Gör!</span><small id="olStatT"></small></button>
+  </aside>
+  <div class="ol-rooms" id="olRooms"></div>
+  <footer class="ol-bot">
+   <button class="ol-rb" data-ol="back" aria-label="Oyun salonuna dön">‹</button>
+   <button class="ol-box" data-ol="rules"><b>KURALLAR</b><small>nasıl oynanır</small></button>
+   <button class="ol-go" data-ol="quick"><b>HEMEN OYNA</b><small id="olQuick"></small></button>
+   <button class="ol-box" data-ol="gift"><b>HEDİYE</b><small id="olGiftS">topla</small></button>
+   <button class="ol-rb" data-ol="stats" aria-label="Rekorların">i</button>
+  </footer>
+ </div>
+</section>
+
 <section id="game" class="scr">
   <header class="gbar"><button data-act="leave" aria-label="Lobiye dön">‹ Lobi</button><b id="gtitle">Masa</b><span id="gsum"></span><span class="chip"><span class="chips-v">0</span></span></header>
   <div id="board"></div>
@@ -340,7 +418,7 @@ function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggl
 /* ekran ölçüsüne göre kart/taş boyu; 101'de dikey telefonda yatay düzen */
 function layout(){
  const gm=$('#game'),on=gm.classList.contains('on'),isOk=on&&curGame==='okey';gm.classList.toggle('okgame',isOk);
- const app=$('#app'),rot=isOk&&innerHeight>innerWidth;
+ const app=$('#app'),rot=(isOk||$('#oklobby').classList.contains('on'))&&innerHeight>innerWidth;
  app.classList.toggle('rot',rot);app.style.width=rot?innerHeight+'px':'';app.style.height=rot?innerWidth+'px':'';
  if(!on)return;
  const b=$('#board'),W=b.clientWidth;let H=b.clientHeight;if(!W||!H)return;
@@ -391,17 +469,53 @@ function giftBtn(){const b=$('#gift');if(!b)return;if(P.gift!==today()){b.textCo
 $('#gift').addEventListener('click',()=>{if(P.gift!==today()){P.gift=today();P.chips+=2000}else if(P.chips<stake)P.chips+=1000;saveP()});
 $('#pname').addEventListener('change',e=>{P.name=e.target.value.trim().slice(0,14)||'Oyuncu';saveP()});
 $('#stakes').addEventListener('click',e=>{const b=e.target.closest('[data-stk]');if(!b)return;stake=+b.dataset.stk;store.set('kh_stake',stake);renderLobby()});
-$('#games').addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)startGame(b.dataset.play)});
+$('#games').addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;if(b.dataset.play==='okey'){curGame='okey';openOkLobby()}else startGame(b.dataset.play)});
+/* ---------- 101 lobisi ---------- */
+const ROOMS=[
+ {t:'KLASİK',s:'ODALAR',c:'#1b2f6b',c2:'#1f4fa8',st:[100,250,500],a:'a1',art:()=>`<i class="cush"></i><div class="at" style="left:22%;top:16%;rotate:-12deg;color:#1b1b1b">10</div><div class="at" style="right:22%;top:20%;rotate:10deg;color:#e0a000">1</div>`},
+ {t:'YÜKSEK',s:'BAHİS ODALARI',c:'#7a1a10',c2:'#b33b12',st:[1000,2500],a:'a2',art:()=>[[18,58],[26,52],[34,60],[60,56],[68,50],[76,58],[46,64]].map(([x,y])=>`<i class="coin" style="left:${x}%;top:${y}%"></i>`).join('')+`<div class="at" style="left:36%;top:12%;rotate:-6deg;color:#1f5fc6">13</div>`},
+ {t:'VIP',s:'SALON',c:'#7d0e15',c2:'#b01e33',st:[5000,10000],a:'a3',art:()=>`<svg viewBox="0 0 100 60" aria-hidden="true">${[[50,24,15],[25,32,10],[75,32,10],[12,44,7],[88,44,7]].map(([x,y,r])=>`<polygon fill="#ffd54a" stroke="#b8860b" stroke-width="1" points="${Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;return (x+q*Math.cos(a)).toFixed(1)+','+(y+q*Math.sin(a)).toFixed(1)}).join(' ')}"/>`).join('')}</svg><div class="vip">VIP</div>`},
+ {t:'KATLAMALI',s:'ÇİFTE ÖDÜL',c:'#3b1a8f',c2:'#6a2bd0',st:[1000],m:2,a:'a4',art:()=>`<div class="at" style="left:24%;top:12%;rotate:-10deg;color:#d62828">5</div><div class="at" style="right:24%;top:14%;rotate:9deg;color:#1f5fc6">1</div>`+[[20,62],[32,68],[46,64],[60,70],[72,62]].map(([x,y])=>`<i class="coin" style="left:${x}%;top:${y}%"></i>`).join('')+`<div class="x2">×2</div>`}
+];
+let olTimer=null;
+const toMidnight=()=>{const d=new Date(),m=new Date(d);m.setHours(24,0,0,0);const t=Math.max(0,(m-d)/1000|0);return [t/3600|0,(t%3600)/60|0,t%60].map(x=>String(x).padStart(2,'0')).join(':')};
+function olUpd(){
+ const g=P.gift!==today();$('#olGiftB').textContent=g?'Topla!':'Alındı';$('#olGiftT').textContent=g?'+2.000 çip seni bekliyor':`Yenilenmesine: ${toMidnight()}`;$('#olGiftS').textContent=g?'+2.000 topla':toMidnight();
+}
+function openOkLobby(){
+ show('oklobby');const xp=P.xp||0,lv=(xp/100|0)+1;$('#olName').textContent=P.name;$('#olAv').textContent=(P.name||'O')[0];$('#olLv').textContent=lv;$('#olXp').style.width=(xp%100)+'%';
+ const sg=(P.st||{}).okey||{o:0,k:0};$('#olStatT').textContent=`${sg.o} oyun · ${sg.k} galibiyet`;
+ $('#olQuick').textContent=`Bahis ${fmt(stake)} · 4 kişilik masa`;
+ $('#olRooms').innerHTML=ROOMS.map((r,i)=>`<article class="room"><h5 style="color:${r.c}">${r.t}</h5><h6 style="color:${r.c2}">${r.s}</h6><div class="rart ${r.a}">${r.art()}<p>Bahis ${r.st.length>1?fmt(r.st[0])+' – '+fmt(r.st.at(-1)):fmt(r.st[0])}${r.m?' · kazanç ×'+r.m:''}</p></div><div class="rbtns">${r.st.length>1?`<button class="rb" data-room="${i}" data-k="sec">ODA SEÇ</button><button class="rb or" data-room="${i}" data-k="ac">MASA AÇ</button>`:`<button class="rb" data-room="${i}" data-k="ac">KATIL</button>`}</div></article>`).join('');
+ olUpd();clearInterval(olTimer);olTimer=setInterval(()=>{if($('#oklobby').classList.contains('on'))olUpd();else clearInterval(olTimer)},1000);
+}
+$('#oklobby').addEventListener('click',e=>{
+ const r=e.target.closest('[data-room]');
+ if(r){const R=ROOMS[+r.dataset.room];if(r.dataset.k==='ac')return startGame('okey',R.st[0],R.m||1);
+  return modal(`${R.t} ${R.s}`,`<p>Masa bahsini seç. Kazanan masadaki tüm bahsi alır${R.m?', katlamalıda iki katı':''}.</p><div class="stk2">${R.st.map(v=>`<button data-stv="${v}">${fmt(v)}<small>kazanan ${fmt(v*4*(R.m||1))}</small></button>`).join('')}</div>`,[{t:'Vazgeç',ghost:true}]),void(mfns.room=R)}
+ const b=e.target.closest('[data-ol]');if(!b)return;const k=b.dataset.ol;
+ if(k==='back'){show('lobby');renderLobby()}
+ else if(k==='quick')startGame('okey',stake,1);
+ else if(k==='gift'){if(P.gift!==today()){P.gift=today();P.chips+=2000;saveP();flashOl('+2.000 çip')}else if(P.chips<100){P.chips+=1000;saveP();flashOl('+1.000 destek çipi')}else modal('Hediye alındı',`<p>Bugünkü hediyeni aldın. Yenisi ${toMidnight()} sonra.</p>`,[{t:'Tamam'}]);olUpd()}
+ else if(k==='rules')modal('101 Kuralları','<p>Herkese 21 taş dağıtılır, başlayan 22 taşla başlar. Gösterge taşının bir fazlası okeydir ve her taşın yerine geçer.</p><p><b>Açmak:</b> Istakanda yan yana dizdiğin per ve serilerin toplamı en az 101 olmalı ya da en az 5 çiftin olmalı.</p><p><b>İşlemek:</b> Elini açtıktan sonra taşlarını masadaki perlere ekleyebilirsin.</p><p><b>Yerden almak:</b> Soldaki oyuncunun attığı taşı ancak hemen kullanacaksan alabilirsin.</p><p><b>Ceza:</b> Eli bitiren −101 yazar. Açamayan 202, açan elinde kalan taşların toplamını yazar; çift açan bu toplamın iki katını yazar. En düşük ceza kazanır.</p>',[{t:'Tamam'}]);
+ else if(k==='stats'){const sg=(P.st||{}).okey||{o:0,k:0},xp=P.xp||0;modal('Rekorların',`<table><tr><td>Seviye</td><td><b>${(xp/100|0)+1}</b></td></tr><tr><td>101 oyunu</td><td><b>${sg.o}</b></td></tr><tr><td>Kazandığın</td><td><b>${sg.k}</b></td></tr><tr><td>Kasan</td><td><b>${fmt(P.chips)}</b></td></tr></table>`,[{t:'Tamam'}])}
+});
+$('#modal').addEventListener('click',e=>{const b=e.target.closest('[data-stv]');if(!b||!mfns.room)return;const R=mfns.room;$('#modal').classList.remove('on');startGame('okey',+b.dataset.stv,R.m||1)});
+function flashOl(t){const d=document.createElement('div');d.className='flash';d.textContent=t;$('#oklobby').appendChild(d);setTimeout(()=>d.remove(),1400)}
 
-function startGame(id){
- if(P.chips<stake){modal('Çip yetersiz',`<p>Bu masa için ${fmt(stake)} çip gerekiyor. Daha düşük bir bahis seç ya da lobideki hediye düğmesini kullan.</p>`,[{t:'Tamam',fn:()=>show('lobby')}]);return}
- P.chips-=stake;saveP();token++;curGame=id;show('game');msg('');
- const g=GAMES.find(x=>x.id===id);$('#gtitle').textContent=`${g.t} · bahis ${fmt(stake)}`;$('#gsum').innerHTML='';
- G={pisti:pistiGame,koz:trickGame,ihale:trickGame,okey:okeyGame}[id](id,stake);
+let curStake=stake,curMult=1;
+const backTo=()=>{token++;G=null;if(curGame==='okey')openOkLobby();else{show('lobby');renderLobby()}};
+function startGame(id,st=stake,mult=1){
+ if(P.chips<st){modal('Çip yetersiz',`<p>Bu masa için ${fmt(st)} çip gerekiyor. Daha düşük bir bahis seç ya da hediye çipini topla.</p>`,[{t:'Tamam'}]);return}
+ P.chips-=st;saveP();token++;curGame=id;curStake=st;curMult=mult;show('game');msg('');
+ const g=GAMES.find(x=>x.id===id);$('#gtitle').textContent=`${g.t} · bahis ${fmt(st)}${mult>1?' · ×'+mult:''}`;$('#gsum').innerHTML='';
+ G={pisti:pistiGame,koz:trickGame,ihale:trickGame,okey:okeyGame}[id](id,st);
 }
 function endGame(title,html,payout){
+ if(curMult>1&&payout>curStake)payout*=curMult;
+ const won=payout>curStake;P.xp=(P.xp||0)+(won?30:10);P.st=P.st||{};const sg=P.st[curGame]=P.st[curGame]||{o:0,k:0};sg.o++;if(won)sg.k++;
  P.chips+=payout;saveP();
- modal(title,html+`<p>${payout>0?`Kasana <b>${fmt(payout)}</b> çip eklendi.`:'Bu masada bahsini kaybettin.'}</p>`,[{t:'Lobi',ghost:true,fn:()=>{token++;show('lobby');renderLobby()}},{t:'Tekrar oyna',fn:()=>startGame(curGame)}]);
+ modal(title,html+`<p>${payout>0?`Kasana <b>${fmt(payout)}</b> çip eklendi.`:'Bu masada bahsini kaybettin.'}</p>`,[{t:'Lobi',ghost:true,fn:backTo},{t:'Tekrar oyna',fn:()=>startGame(curGame,curStake,curMult)}]);
 }
 let skipUntil=0,drag=null;
 $('#board').addEventListener('pointerdown',e=>{if(!G)return;const t=e.target.closest('.rack .tile[data-slot]');
@@ -420,7 +534,7 @@ $('#board').addEventListener('click',e=>{if(Date.now()<skipUntil)return;const t=
 document.querySelector('.gbar').addEventListener('click',e=>{
 
  if(e.target.closest('[data-act=leave]'))askLeave()});
-function askLeave(){modal('Masadan kalk?','<p>Oyun bitmeden kalkarsan masaya koyduğun bahis yanar.</p>',[{t:'Kal',ghost:true},{t:'Kalk',fn:()=>{token++;G=null;show('lobby');renderLobby()}}])}
+function askLeave(){modal('Masadan kalk?','<p>Oyun bitmeden kalkarsan masaya koyduğun bahis yanar.</p>',[{t:'Kal',ghost:true},{t:'Kalk',fn:backTo}])}
 
 /* ---------- kartlar ---------- */
 const SU=['♠','♥','♦','♣'],SN=['Maça','Kupa','Karo','Sinek'];
