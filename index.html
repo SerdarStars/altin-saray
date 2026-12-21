@@ -516,8 +516,10 @@ function estTricks(h,tr){
   else{n+=(has(14)?(L>6?.6:1):0)+(has(13)?(L>=2&&L<=5?.7:.2):0)+(has(12)&&L>=3&&L<=4?.3:0);if(tl>=3){if(L===0)n+=.8;else if(L===1)n+=.4}}
  }return n}
 function bestTrump(h){let b={s:0,e:-1};for(let s=0;s<4;s++){const e=estTricks(h,s)+h.filter(c=>c.s===s).length*.05;if(e>b.e)b={s,e}}return b}
-function botCard(h,trick,tr,broken,partner){
+function botCard(h,trick,tr,broken,partner,duck){
  const L=legal(h,trick,tr,broken),val=c=>c.r+(c.s===tr?20:0),low=a=>a.slice().sort((x,y)=>val(x)-val(y))[0];
+ if(duck){if(!trick.length){const nt=L.filter(c=>c.s!==tr);return low(nt.length?nt:L)}
+  const bs=trickBest(trick,tr),safe=L.filter(c=>!beats(c,bs.c,trick[0].c.s,tr));return safe.length?safe.sort((x,y)=>val(y)-val(x))[0]:low(L)}
  if(!trick.length){const aces=L.filter(c=>c.r===14&&c.s!==tr);if(aces.length)return aces[0];const nt=L.filter(c=>c.s!==tr);return low(nt.length?nt:L)}
  const best=trickBest(trick,tr),led=trick[0].c.s;
  if(partner!=null&&best.p===partner&&(trick.length===3||best.c.r>=13||best.c.s===tr&&led!==tr))return low(L);
@@ -541,7 +543,7 @@ function trickGame(mode,stk){
  }
  function botBid(){
   const h=g.h[g.cur];
-  if(!ih)return doBid(g.cur,Math.max(1,Math.min(13,Math.round(estTricks(h,0)))));
+  if(!ih){const e=estTricks(h,0),sp=h.filter(c=>c.s===0);if(e<.9&&!h.some(c=>c.r===14)&&sp.length<=3&&!sp.some(c=>c.r>=12))return doBid(g.cur,0);return doBid(g.cur,Math.max(2,Math.min(13,Math.round(e))))}
   const b=bestTrump(h),max=Math.floor(b.e+3.4),pt=(g.cur+2)%4;
   if(g.highP===pt||g.high+1>max||g.high>=13)doBid(g.cur,0);else doBid(g.cur,g.high+1);
  }
@@ -559,7 +561,7 @@ function trickGame(mode,stk){
   else{g.tr=bestTrump(g.h[g.highP]).s;msg(`${names[g.highP]} ihaleyi ${g.high} ile aldı, koz ${SN[g.tr]} ${SU[g.tr]}.`);later(()=>startPlay(g.highP),900);render()}
  }
  function startPlay(lead){g.phase='play';g.cur=lead;g.trick=[];step()}
- function step(){render();if(g.cur===0)msg(g.trick.length?'Sıra sende. Parlayan kartlardan birini at.':'Sıra sende, eli sen açıyorsun.');else{msg(`${names[g.cur]} oynuyor…`);later(()=>playCard(g.cur,botCard(g.h[g.cur],g.trick,g.tr,g.broken,ih?(g.cur+2)%4:null)),750)}}
+ function step(){render();if(g.cur===0)msg(g.trick.length?'Sıra sende. Parlayan kartlardan birini at.':'Sıra sende, eli sen açıyorsun.');else{msg(`${names[g.cur]} oynuyor…`);later(()=>playCard(g.cur,botCard(g.h[g.cur],g.trick,g.tr,g.broken,ih?(g.cur+2)%4:null,!ih&&(g.bids[g.cur]===0||g.tk[g.cur]>=g.bids[g.cur]+2))),750)}}
  function playCard(p,c){
   const h=g.h[p];h.splice(h.indexOf(c),1);g.trick.push({p,c});if(c.s===g.tr)g.broken=true;
   if(g.trick.length===4){g.phase='resolve';render();later(()=>{const w=trickBest(g.trick,g.tr).p,d=document.querySelector(`.seat[data-seat="${w}"]`)?.getBoundingClientRect();document.querySelectorAll('.trick .card').forEach((e,i)=>flyTo(e,d,{delay:i*30}));later(resolve,470)},850)}else{g.cur=(p+1)%4;step()}
@@ -571,8 +573,8 @@ function trickGame(mode,stk){
  function endHand(){
   g.phase='over';render();let html;
   if(!ih){
-   const sc=g.tk.map((t,p)=>t>=g.bids[p]?g.bids[p]*10+(t-g.bids[p]):-g.bids[p]*10);sc.forEach((s,p)=>g.tot[p]+=s);
-   html=`<table><tr><th>Oyuncu</th><th>Söz</th><th>Aldı</th><th>Puan</th><th>Toplam</th></tr>${names.map((n,p)=>`<tr><td>${esc(n)}</td><td>${g.bids[p]}</td><td>${g.tk[p]}</td><td>${sc[p]>0?'+':''}${sc[p]}</td><td><b>${g.tot[p]}</b></td></tr>`).join('')}</table>`;
+   const sc=g.tk.map((t,p)=>{const b=g.bids[p];if(b===0)return t===0?50:-50;return t>=b&&t<=b+2?b*10+(t-b):-b*10});sc.forEach((s,p)=>g.tot[p]+=s);
+   html=`<table><tr><th>Oyuncu</th><th>Söz</th><th>Aldı</th><th>Puan</th><th>Toplam</th></tr>${names.map((n,p)=>`<tr><td>${esc(n)}</td><td>${g.bids[p]===0?'El almaz':g.bids[p]}</td><td>${g.tk[p]}</td><td>${sc[p]>0?'+':''}${sc[p]}</td><td><b>${g.tot[p]}</b></td></tr>`).join('')}</table><p class="ltip">Söz en az 2. Sözden 2 fazlasına kadar alan tutturur, daha fazla alan ya da eksik alan batar. El almaz: hiç el almazsan +50, alırsan −50.</p>`;
   }else{
    const bt=g.highP%2,tt=[g.tk[0]+g.tk[2],g.tk[1]+g.tk[3]],ok=tt[bt]>=g.high,add=[0,0];
    add[bt]=ok?tt[bt]:-g.high;add[1-bt]=tt[1-bt];g.team[0]+=add[0];g.team[1]+=add[1];
@@ -587,15 +589,15 @@ function trickGame(mode,stk){
   }
  }
  function badge(p){
-  if(g.phase==='bid'||g.phase==='trump'){const b=g.bids[p];return b==null?'…':ih?(b==='Pas'?'Pas':`İhale ${b}`):`Söz ${b}`}
-  return ih?`${g.tk[p]} el${p===g.highP?' · ihale':''}`:`${g.tk[p]}/${g.bids[p]}`;
+  if(g.phase==='bid'||g.phase==='trump'){const b=g.bids[p];return b==null?'…':ih?(b==='Pas'?'Pas':`İhale ${b}`):(b===0?'El almaz':`Söz ${b}`)}
+  return ih?`${g.tk[p]} el${p===g.highP?' · ihale':''}`:g.bids[p]===0?`${g.tk[p]} · el almaz`:`${g.tk[p]}/${g.bids[p]}`;
  }
  function render(){
   const L=g.phase==='play'&&g.cur===0?legal(g.h[0],g.trick,g.tr,g.broken):[];
   const best=g.trick.length===4?trickBest(g.trick,g.tr):null;
   let panel='';
   if(g.phase==='bid'&&g.cur===0){
-   if(!ih)panel=`<div class="panel"><h3>Kaç el alırsın?</h3><p>Koz maça. Tahminin: yaklaşık ${Math.round(estTricks(g.h[0],0))}</p><div class="pgrid">${Array.from({length:13},(_,i)=>`<button data-act="bid" data-n="${i+1}">${i+1}</button>`).join('')}</div></div>`;
+   if(!ih)panel=`<div class="panel"><h3>Kaç el alırsın?</h3><p>Koz maça. Tahminin: yaklaşık ${Math.round(estTricks(g.h[0],0))}</p><div class="pgrid">${Array.from({length:12},(_,i)=>`<button data-act="bid" data-n="${i+2}">${i+2}</button>`).join('')}<button class="pass" data-act="bid" data-n="0" style="grid-column:span 2">El almaz</button>${''}</div></div>`;
    else panel=`<div class="panel"><h3>${g.highP<0?'İhale · en az 7':`İhale · en yüksek ${g.high} (${esc(names[g.highP])})`}</h3><p>${g.highP<0?'Henüz kimse söylemedi. En az 7.':`En yüksek: ${g.high} (${esc(names[g.highP])})`}</p><div class="pgrid">${Array.from({length:13-g.high},(_,i)=>`<button data-act="bid" data-n="${g.high+1+i}">${g.high+1+i}</button>`).join('')}<button class="pass" data-act="bid" data-n="0">Pas</button></div></div>`;
   }
   if(g.phase==='trump'&&g.highP===0)panel=`<div class="panel"><h3>Kozu seç</h3><p>İhale ${g.high}. Ortağınla en az ${g.high} el almalısın.</p><div class="pgrid">${[0,1,2,3].map(s=>`<button class="suitbtn ${s===1||s===2?'red':''}" data-act="trump" data-s="${s}" aria-label="${SN[s]}">${SU[s]}</button>`).join('')}</div></div>`;
