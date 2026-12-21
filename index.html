@@ -230,6 +230,40 @@ html.ingame,html.ingame body{overflow:hidden;overscroll-behavior:none}
  </div>
 </section>
 
+<style>
+#cglobby{background:radial-gradient(circle at 30% 20%,#ffffff0d 0 1.5px,transparent 2.5px) 0 0/28px 28px,radial-gradient(120% 70% at 50% 15%,#1d7a4c,#0e5434 55%,#073420)}
+.cgl{min-height:100%;display:flex;flex-direction:column;gap:12px;padding:max(10px,env(safe-area-inset-top)) 12px 0}
+.cg-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cg-me{display:flex;align-items:center;gap:8px;min-width:0}
+.cg-av{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 22px Oswald,sans-serif;color:#e7f5ec;background:radial-gradient(#6fbf8e,#245c3c);box-shadow:0 0 0 3px #0b2a1a,0 0 0 5px #3f8f62}
+.cg-plate{background:linear-gradient(#174a30,#0b2a1a);border-radius:10px;padding:4px 10px;box-shadow:inset 0 1px 0 #ffffff30;min-width:0}
+.cg-plate b{display:block;font:700 17px Oswald,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-lv{display:flex;align-items:center;gap:6px;font:500 13px Oswald,sans-serif;color:#fff}.cg-lv i{font-style:normal;color:#ffd54a}
+.cg-lv .ol-bar{width:54px;height:6px}
+.cg-chips{display:flex;align-items:center;gap:6px}
+.cg-chips .chip{font:700 17px Oswald,sans-serif;color:#fff;background:linear-gradient(#174a30,#0b2a1a);border-radius:10px;padding:6px 10px}
+.cg-chips .ol-plus{width:38px;height:38px;font-size:26px;border-radius:10px}
+.cg-logo{display:flex;flex-direction:column;align-items:center;line-height:.95;margin:2px 0}
+.cg-logo b{font:400 clamp(34px,11cqw,52px) Limelight,serif;color:#ffd54a;text-shadow:0 3px 0 #7a3c05,0 0 14px #ffb02e88;-webkit-text-stroke:1.5px #5a2a03;text-align:center}
+.cg-logo span{margin-top:-2px;background:linear-gradient(#d8312f,#8e1518);color:#fff;font:700 13px Oswald,sans-serif;letter-spacing:.14em;padding:3px 18px;clip-path:polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%);text-transform:uppercase}
+.cg-ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cg-ev .evt{min-height:96px;padding:8px;border-radius:12px;box-shadow:0 0 0 2px #ffffff30,0 3px 0 #0a1522}
+.cg-ev .evt h4{font-size:16px}.cg-ev .evt .eb{font-size:13px;padding:2px 8px;border-radius:7px}.cg-ev .evt small{font-size:11px}
+.cg-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cg-rooms .room{flex:none;padding:8px 6px 10px;border-radius:14px;box-shadow:inset 0 0 0 4px #fffbee,0 4px 0 #0a1522aa}
+.cg-rooms .room h5{font-size:24px}.cg-rooms .room h6{font-size:13px;margin:3px 0 6px}
+.cg-rooms .rart{height:132px;flex:none}.cg-rooms .rart p{font-size:12px;margin-bottom:5px}
+.cg-rooms .rb{min-height:42px;font-size:16px;border-radius:9px}
+.cg-rooms .rart .card{position:absolute;--cw:52px}
+.cg-rooms .coin{width:24px;height:24px}
+.cg-rooms .a3 .vip{font-size:34px}.cg-rooms .a4 .x2{font-size:38px}
+.cg-bot{position:sticky;bottom:0;margin:4px -12px 0;padding:10px 12px max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;background:linear-gradient(#a87447,#6d4423);box-shadow:inset 0 3px 0 #c79563}
+.cg-bot .ol-rb{width:48px;height:48px;flex:none;font-size:24px}
+.cg-bot .ol-go{flex:1;min-width:0;padding:8px 10px;border-radius:16px}
+.cg-bot .ol-go b{font-size:24px}.cg-bot .ol-go small{font-size:12px}
+</style>
+<section id="cglobby" class="scr"><div class="cgl" id="cgl"></div></section>
+
 <section id="game" class="scr">
   <header class="gbar"><button data-act="leave" aria-label="Lobiye dön">‹ Lobi</button><b id="gtitle">Masa</b><span id="gsum"></span><span class="chip"><span class="chips-v">0</span></span></header>
   <div id="board"></div>
@@ -474,7 +508,7 @@ function giftBtn(){const b=$('#gift');if(!b)return;if(P.gift!==today()){b.textCo
 $('#gift').addEventListener('click',()=>{if(P.gift!==today()){P.gift=today();P.chips+=2000}else if(P.chips<stake)P.chips+=1000;saveP()});
 $('#pname').addEventListener('change',e=>{P.name=e.target.value.trim().slice(0,14)||'Oyuncu';saveP()});
 $('#stakes').addEventListener('click',e=>{const b=e.target.closest('[data-stk]');if(!b)return;stake=+b.dataset.stk;store.set('kh_stake',stake);renderLobby()});
-$('#games').addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;if(b.dataset.play==='okey'){curGame='okey';openOkLobby()}else startGame(b.dataset.play)});
+$('#games').addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;if(b.dataset.play==='okey'){curGame='okey';openOkLobby()}else openCgLobby(b.dataset.play)});
 /* ---------- 101 lobisi ---------- */
 const ROOMS=[
  {t:'KLASİK',s:'ODALAR',c:'#1b2f6b',c2:'#1f4fa8',st:[100,250,500],a:'a1',art:()=>`<i class="cush"></i><div class="at" style="left:22%;top:16%;rotate:-12deg;color:#1b1b1b">10</div><div class="at" style="right:22%;top:20%;rotate:10deg;color:#e0a000">1</div>`},
@@ -497,7 +531,7 @@ function openOkLobby(){
 $('#oklobby').addEventListener('click',e=>{
  const r=e.target.closest('[data-room]');
  if(r){const R=ROOMS[+r.dataset.room];if(r.dataset.k==='ac')return startGame('okey',R.st[0],R.m||1);
-  return modal(`${R.t} ${R.s}`,`<p>Masa bahsini seç. Kazanan masadaki tüm bahsi alır${R.m?', katlamalıda iki katı':''}.</p><div class="stk2">${R.st.map(v=>`<button data-stv="${v}">${fmt(v)}<small>kazanan ${fmt(v*4*(R.m||1))}</small></button>`).join('')}</div>`,[{t:'Vazgeç',ghost:true}]),void(mfns.room=R)}
+  return modal(`${R.t} ${R.s}`,`<p>Masa bahsini seç. Kazanan masadaki tüm bahsi alır${R.m?', katlamalıda iki katı':''}.</p><div class="stk2">${R.st.map(v=>`<button data-stv="${v}">${fmt(v)}<small>kazanan ${fmt(v*4*(R.m||1))}</small></button>`).join('')}</div>`,[{t:'Vazgeç',ghost:true}]),void(mfns.room=R,mfns.game='okey')}
  const b=e.target.closest('[data-ol]');if(!b)return;const k=b.dataset.ol;
  if(k==='back'){show('lobby');renderLobby()}
  else if(k==='quick')startGame('okey',stake,1);
@@ -505,11 +539,46 @@ $('#oklobby').addEventListener('click',e=>{
  else if(k==='rules')modal('101 Kuralları','<p>Herkese 21 taş dağıtılır, başlayan 22 taşla başlar. Gösterge taşının bir fazlası okeydir ve her taşın yerine geçer.</p><p><b>Açmak:</b> Istakanda yan yana dizdiğin per ve serilerin toplamı en az 101 olmalı ya da en az 5 çiftin olmalı.</p><p><b>İşlemek:</b> Elini açtıktan sonra taşlarını masadaki perlere ekleyebilirsin.</p><p><b>Yerden almak:</b> Soldaki oyuncunun attığı taşı ancak hemen kullanacaksan alabilirsin.</p><p><b>Ceza:</b> Eli bitiren −101 yazar. Açamayan 202, açan elinde kalan taşların toplamını yazar; çift açan bu toplamın iki katını yazar. En düşük ceza kazanır.</p>',[{t:'Tamam'}]);
  else if(k==='stats'){const sg=(P.st||{}).okey||{o:0,k:0},xp=P.xp||0;modal('Rekorların',`<table><tr><td>Seviye</td><td><b>${(xp/100|0)+1}</b></td></tr><tr><td>101 oyunu</td><td><b>${sg.o}</b></td></tr><tr><td>Kazandığın</td><td><b>${sg.k}</b></td></tr><tr><td>Kasan</td><td><b>${fmt(P.chips)}</b></td></tr></table>`,[{t:'Tamam'}])}
 });
-$('#modal').addEventListener('click',e=>{const b=e.target.closest('[data-stv]');if(!b||!mfns.room)return;const R=mfns.room;$('#modal').classList.remove('on');startGame('okey',+b.dataset.stv,R.m||1)});
-function flashOl(t){const d=document.createElement('div');d.className='flash';d.textContent=t;$('#oklobby').appendChild(d);setTimeout(()=>d.remove(),1400)}
+$('#modal').addEventListener('click',e=>{const b=e.target.closest('[data-stv]');if(!b||!mfns.room)return;const R=mfns.room;$('#modal').classList.remove('on');startGame(mfns.game||'okey',+b.dataset.stv,R.m||1)});
+/* ---------- kart oyunları lobisi ---------- */
+const CG={
+ pisti:{t:'Pişti',n:2,pot:2,rules:'<p>52 kartla iki kişi oynanır. Yere 4 kart açılır, ilk üçü kapalıdır. Herkese 4\'er kart dağıtılır.</p><p><b>Toplamak:</b> Yerdeki en üst kartla aynı sayıyı ya da vale (J) atarsan yerdeki bütün kartları alırsın.</p><p><b>Pişti:</b> Yerde tek kart varken aynısını atarsan 10 puan, valeye vale atarsan 20 puan.</p><p><b>Sayım:</b> En çok kart alan 3, her as ve vale 1, sinek ikili 2, karo onlu 3 puan alır.</p>'},
+ koz:{t:'Koz Maça',n:4,pot:4,rules:'<p>Dört kişi oynanır, koz her zaman maçadır. Herkes kaç el alacağını söyler: en az 2 ya da <b>El almaz</b>.</p><p><b>Oynarken:</b> Renge uymak, elinde varsa daha büyüğünü atmak, rengin yoksa koz çakmak zorunludur.</p><p><b>Puan:</b> Sözünü ya da sözünün 2 fazlasına kadar alan söz × 10 + fazla el puanı alır. Eksik ya da daha fazla alan söz × 10 kadar batar.</p><p><b>El almaz:</b> Hiç el almazsan +50, alırsan −50. Oyun 3 el sürer.</p>'},
+ ihale:{t:'Eşli İhale',n:4,pot:2,rules:'<p>Dört kişi, iki takım halinde oynanır; karşındaki oyuncu ortağındır.</p><p><b>İhale:</b> En az 7 ile başlar. En yüksek söyleyen kozu seçer ve ilk eli açar.</p><p><b>Puan:</b> İhaleyi alan takım söylediği kadar el alırsa aldığı el kadar puan kazanır, alamazsa ihale kadar puan kaybeder. Karşı takım aldığı el kadar puan alır.</p><p>Oyun 3 el sürer; toplamı yüksek takım kazanır.</p>'}
+};
+const C_=(s,r)=>({s,r,id:'x'+s+r});
+const CGART=[
+ ()=>`<i class="cush"></i>${cardH(C_(3,11),'','style="left:22%;top:10%;rotate:-12deg"')}${cardH(C_(1,11),'','style="right:22%;top:12%;rotate:10deg"')}`,
+ ()=>[[14,64],[26,70],[40,66],[58,70],[72,64],[84,70]].map(([x,y])=>`<i class="coin" style="left:${x}%;top:${y}%"></i>`).join('')+cardH(C_(0,14),'','style="left:34%;top:6%;rotate:-6deg"'),
+ ROOMS[2].art,
+ ()=>`${cardH(C_(2,13),'','style="left:20%;top:8%;rotate:-10deg"')}${cardH(C_(0,12),'','style="right:20%;top:10%;rotate:9deg"')}`+[[18,66],[32,72],[48,68],[64,72],[78,66]].map(([x,y])=>`<i class="coin" style="left:${x}%;top:${y}%"></i>`).join('')+`<div class="x2">×2</div>`
+];
+let cgTimer=null;
+function cgUpd(){const g=P.gift!==today(),a=$('#cgGiftB'),b=$('#cgGiftT');if(!a)return;a.textContent=g?'Topla!':'Alındı';b.textContent=g?'+2.000 çip':`Yenilenmesine ${toMidnight()}`}
+function openCgLobby(id){
+ curGame=id;const G0=CG[id],xp=P.xp||0,sg=(P.st||{})[id]||{o:0,k:0};show('cglobby');
+ $('#cgl').innerHTML=`<header class="cg-top"><div class="cg-me"><div class="cg-av">${esc((P.name||'O')[0])}</div><div class="cg-plate"><b>${esc(P.name)}</b><span class="cg-lv">★ Seviye <i>${(xp/100|0)+1}</i><span class="ol-bar"><u style="width:${xp%100}%"></u></span></span></div></div><div class="cg-chips"><span class="chip"><span class="chips-v">${fmt(P.chips)}</span></span><button class="ol-plus" data-cg="gift" aria-label="Hediye çip al">+</button></div></header>
+ <div class="cg-logo"><b>${G0.t}</b><span>Altın Saray</span></div>
+ <div class="cg-ev"><button class="evt e1" data-cg="gift"><h4>Günlük Hediye</h4><span class="eb" id="cgGiftB">Topla!</span><small id="cgGiftT"></small></button><button class="evt e2" data-cg="rules"><h4>Kurallar</h4><span class="eb">Oku!</span><small>${G0.t} nasıl oynanır</small></button><button class="evt e3" data-cg="stats"><h4>Rekorların</h4><span class="eb">Gör!</span><small>${sg.o} oyun · ${sg.k} galibiyet</small></button></div>
+ <div class="cg-rooms">${ROOMS.map((r,i)=>`<article class="room"><h5 style="color:${r.c}">${r.t}</h5><h6 style="color:${r.c2}">${r.s}</h6><div class="rart ${r.a}">${CGART[i]()}<p>Bahis ${r.st.length>1?fmt(r.st[0])+' – '+fmt(r.st.at(-1)):fmt(r.st[0])}${r.m?' · ×'+r.m:''}</p></div><div class="rbtns">${r.st.length>1?`<button class="rb" data-room="${i}" data-k="sec">ODA SEÇ</button><button class="rb or" data-room="${i}" data-k="ac">MASA AÇ</button>`:`<button class="rb" data-room="${i}" data-k="ac">KATIL</button>`}</div></article>`).join('')}</div>
+ <footer class="cg-bot"><button class="ol-rb" data-cg="back" aria-label="Oyun salonuna dön">‹</button><button class="ol-go" data-cg="quick"><b>HEMEN OYNA</b><small>Bahis ${fmt(stake)} · ${G0.n} kişilik masa</small></button><button class="ol-rb" data-cg="rules" aria-label="Kurallar">i</button></footer>`;
+ cgUpd();clearInterval(cgTimer);cgTimer=setInterval(()=>{if($('#cglobby').classList.contains('on'))cgUpd();else clearInterval(cgTimer)},1000);
+}
+$('#cglobby').addEventListener('click',e=>{
+ const id=curGame,G0=CG[id],r=e.target.closest('[data-room]');
+ if(r){const R=ROOMS[+r.dataset.room];if(r.dataset.k==='ac')return startGame(id,R.st[0],R.m||1);
+  return modal(`${R.t} ${R.s}`,`<p>Masa bahsini seç. Kazanan ${fmt(G0.pot)} katını alır${R.m?', katlamalıda bunun iki katı':''}.</p><div class="stk2">${R.st.map(v=>`<button data-stv="${v}">${fmt(v)}<small>kazanan ${fmt(v*G0.pot*(R.m||1))}</small></button>`).join('')}</div>`,[{t:'Vazgeç',ghost:true}]),void(mfns.room=R,mfns.game=id)}
+ const b=e.target.closest('[data-cg]');if(!b)return;const k=b.dataset.cg;
+ if(k==='back'){show('lobby');renderLobby()}
+ else if(k==='quick')startGame(id,stake,1);
+ else if(k==='gift'){if(P.gift!==today()){P.gift=today();P.chips+=2000;saveP();flashOl('+2.000 çip','#cglobby')}else if(P.chips<100){P.chips+=1000;saveP();flashOl('+1.000 destek çipi','#cglobby')}else modal('Hediye alındı',`<p>Bugünkü hediyeni aldın. Yenisi ${toMidnight()} sonra.</p>`,[{t:'Tamam'}]);cgUpd()}
+ else if(k==='rules')modal(`${G0.t} Kuralları`,G0.rules,[{t:'Tamam'}]);
+ else if(k==='stats'){const sg=(P.st||{})[id]||{o:0,k:0},xp=P.xp||0;modal('Rekorların',`<table><tr><td>Seviye</td><td><b>${(xp/100|0)+1}</b></td></tr><tr><td>${G0.t} oyunu</td><td><b>${sg.o}</b></td></tr><tr><td>Kazandığın</td><td><b>${sg.k}</b></td></tr><tr><td>Kasan</td><td><b>${fmt(P.chips)}</b></td></tr></table>`,[{t:'Tamam'}])}
+});
+function flashOl(t,where='#oklobby'){const d=document.createElement('div');d.className='flash';d.textContent=t;$(where).appendChild(d);setTimeout(()=>d.remove(),1400)}
 
 let curStake=stake,curMult=1;
-const backTo=()=>{token++;G=null;if(curGame==='okey')openOkLobby();else{show('lobby');renderLobby()}};
+const backTo=()=>{token++;G=null;if(curGame==='okey')openOkLobby();else openCgLobby(curGame)};
 function startGame(id,st=stake,mult=1){
  if(P.chips<st){modal('Çip yetersiz',`<p>Bu masa için ${fmt(st)} çip gerekiyor. Daha düşük bir bahis seç ya da hediye çipini topla.</p>`,[{t:'Tamam'}]);return}
  P.chips-=st;saveP();token++;curGame=id;curStake=st;curMult=mult;show('game');msg('');
